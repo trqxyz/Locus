@@ -1,0 +1,28 @@
+[package]
+name = "hoi4-save-editor"
+version = "1.0.0"
+edition = "2021"
+description = "Locus, a Hearts of Iron IV save editor"
+license = "GPL-3.0-only"
+repository = "https://github.com/trqxyz/Locus"
+
+[lib]
+name = "hoi4_save_editor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pdx = { path = "../crates/pdx" }
+image = { version = "0.25", default-features = false, features = ["png", "tga", "bmp"] }
+image_dds = { version = "0.7", default-features = false, features = ["ddsfile", "image"] }
+rayon = "1"
+dirs = "6"
+parking_lot = "0.12"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"

@@ -1,0 +1,12 @@
+/target
+/node_modules
+/dist
+/src-tauri/gen
+*.hoi4.bak
+# derived from local saves; do not publish
+/assets/hoi4.tokens
+
+# local tooling
+.claude/
+*.key
+*.key.pub

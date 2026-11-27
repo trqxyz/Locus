@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/pdx", "crates/tools", "src-tauri"]
+
+[profile.release]
+debug = false
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3

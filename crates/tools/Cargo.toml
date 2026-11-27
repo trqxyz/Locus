@@ -1,0 +1,8 @@
+[package]
+name = "tools"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pdx = { path = "../pdx" }
+image = { version = "0.25", default-features = false, features = ["png"] }
