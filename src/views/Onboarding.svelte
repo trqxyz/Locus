@@ -8,7 +8,7 @@
   let { ondone }: { ondone: () => void } = $props()
   type Step = 'intro' | 'folders' | 'launch'
   // a language change reloads the window; resume at the folders step without replaying the intro
-  let step = $state<Step>(!settings.onboarded && settings.resume === 'folders' ? 'folders' : 'intro')
+  let step = $state<Step>(settings.resume === 'folders' ? 'folders' : 'intro')
   let leaving = $state(false)
   let paths = $state<Paths | null>(null)
   let gameLang = $state(settings.gameLang ?? (lang === 'ru' ? 'russian' : 'english'))
@@ -136,7 +136,8 @@
 
   /* the one entrance: the mark flies in and becomes the L, the letters fly in and land beside it */
   .word { display: flex; align-items: flex-end; margin: 0; font-family: var(--font-display); font-size: 84px; line-height: 1; font-weight: 650; color: #e4c17d; letter-spacing: .01em; }
-  .mark { display: grid; margin-right: 2px; transform-origin: 50% 80%; animation: mark .62s cubic-bezier(.2, .9, .25, 1.15) both; }
+  /* the logo image has transparent padding: pull "ocus" in so the L reads as part of the word */
+  .mark { display: grid; margin: 0 -14px 0 -18px; transform-origin: 50% 80%; animation: mark .62s cubic-bezier(.2, .9, .25, 1.15) both; }
   .ch { display: inline-block; animation: letter .5s cubic-bezier(.2, .9, .3, 1.1) var(--d) both; }
   .word { animation: stamp .22s ease-out .78s both; }
   @keyframes mark {
@@ -176,7 +177,8 @@
   .actions { display: flex; align-items: center; margin-top: 4px; }
   .btn.big { height: 36px; padding: 0 20px; font-size: 14px; }
 
-  .word.small { font-size: 52px; animation: none; gap: 2px; }
+  .word.small { font-size: 52px; animation: none; }
+  .word.small :global(.lm) { margin: 0 -8px 0 -11px; }
   .bar { width: 240px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; margin-top: 20px; }
   .bar i { display: block; width: 100%; height: 100%; background: #e4c17d; transform-origin: 0 50%; transition: transform .3s ease-out; }
   .spinner { width: 24px; height: 24px; margin: 24px auto; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: #e4c17d; animation: spin .8s linear infinite; }

@@ -82,6 +82,7 @@ Locus редактирует сохранения Hearts of Iron IV. Он отк
 ```
 npm ci
 npm run tauri dev      # запуск с автоперезагрузкой
+npm run intro          # то же, но всегда начинается с экранов выбора языка и папок
 npm run tauri build    # target/release/Locus.exe и установщики в target/release/bundle
 ```
 

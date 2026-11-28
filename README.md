@@ -91,6 +91,7 @@ You need [Rust](https://rustup.rs), [Node.js](https://nodejs.org) 22 and the Tau
 ```
 npm ci
 npm run tauri dev      # run with hot reload
+npm run intro          # same, but always starts with the language and folder screens
 npm run tauri build    # target/release/Locus.exe and installers in target/release/bundle
 ```
 

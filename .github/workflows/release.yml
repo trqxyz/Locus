@@ -44,7 +44,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Token table
         shell: bash
-        run: echo "${{ secrets.HOI4_TOKENS_B64 }}" | base64 -d > assets/hoi4.tokens
+        run: |
+          echo "${{ secrets.HOI4_TOKENS_B64 }}" | base64 -d > assets/hoi4.tokens
+          size=$(stat -c%s assets/hoi4.tokens)
+          if [ "$size" -lt 1000 ]; then echo "::error::Secret HOI4_TOKENS_B64 is missing or empty ($size bytes)"; exit 1; fi
       - run: npm ci
       - run: npx svelte-check --tsconfig ./tsconfig.app.json
       - run: cargo check --workspace
@@ -63,7 +66,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Token table
         shell: bash
-        run: echo "${{ secrets.HOI4_TOKENS_B64 }}" | base64 -d > assets/hoi4.tokens
+        run: |
+          echo "${{ secrets.HOI4_TOKENS_B64 }}" | base64 -d > assets/hoi4.tokens
+          size=$(stat -c%s assets/hoi4.tokens)
+          if [ "$size" -lt 1000 ]; then echo "::error::Secret HOI4_TOKENS_B64 is missing or empty ($size bytes)"; exit 1; fi
       - name: Set version ${{ env.VERSION }}
         shell: bash
         run: |

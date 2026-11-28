@@ -20,11 +20,13 @@
   import { onMount } from 'svelte'
   import { getCurrentWindow } from '@tauri-apps/api/window'
 
-  let onboarding = $state(!settings.onboarded)
-  let booted = $state(!!settings.onboarded)
+  // `npm run intro` shows the start-up screens on every launch, without resetting settings
+  const forceIntro = import.meta.env.VITE_INTRO === '1'
+  let onboarding = $state(forceIntro || !settings.onboarded)
+  let booted = $state(!(forceIntro || !settings.onboarded))
   onMount(async () => {
     getCurrentWindow().setTitle('Locus').catch(() => {})
-    if (!settings.onboarded) return
+    if (onboarding) return
     // apply saved setup before anything loads
     await api.setGameLanguage(settings.gameLang ?? 'english').catch(() => {})
     if (settings.gameDir && settings.docsDir) await api.setPaths(settings.gameDir, settings.docsDir).catch(() => {})
